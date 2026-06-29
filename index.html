@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>电子贺卡</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="control-panel" aria-labelledby="app-title">
+        <div class="brand-block">
+          <p class="eyebrow">E-Gift Card Studio</p>
+          <h1 id="app-title">电子贺卡</h1>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">主题</label>
+          <div class="theme-tabs" role="tablist" aria-label="选择贺卡主题">
+            <button class="theme-tab is-active" type="button" data-theme="newyear" role="tab" aria-selected="true">
+              <span class="theme-dot theme-dot-newyear"></span>
+              新年
+            </button>
+            <button class="theme-tab" type="button" data-theme="mother" role="tab" aria-selected="false">
+              <span class="theme-dot theme-dot-mother"></span>
+              母亲节
+            </button>
+            <button class="theme-tab" type="button" data-theme="father" role="tab" aria-selected="false">
+              <span class="theme-dot theme-dot-father"></span>
+              父亲节
+            </button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="recipientInput">收卡人</label>
+          <input id="recipientInput" class="text-input" type="text" maxlength="18" value="亲爱的你" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="senderInput">寄件人 / From</label>
+          <input id="senderInput" class="text-input" type="text" maxlength="18" value="心意工坊" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="messageInput">祝福文字</label>
+          <textarea id="messageInput" class="message-input" maxlength="120"></textarea>
+          <div class="meta-row">
+            <span id="charCount">0/120</span>
+            <button id="resetCopy" class="ghost-button" type="button">恢复默认</button>
+          </div>
+        </div>
+
+        <div class="toggle-row">
+          <span>贺卡状态</span>
+          <button id="openToggle" class="primary-button" type="button">打开</button>
+        </div>
+
+        <div class="share-panel">
+          <button id="shareLinkButton" class="secondary-button" type="button">生成分享链接</button>
+          <input
+            id="shareLinkInput"
+            class="share-link-input"
+            type="text"
+            readonly
+            aria-label="分享链接"
+            placeholder="生成后这里显示链接"
+          />
+          <p id="shareStatus" class="share-status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="preview-panel" aria-label="贺卡预览">
+        <div class="stage">
+          <button id="card" class="greeting-card" type="button" aria-pressed="false" aria-label="打开贺卡">
+            <span class="card-back card-page" aria-hidden="true">
+              <span class="paper-texture"></span>
+              <span class="inside-border"></span>
+              <span class="inside-heading" id="insideRecipient">亲爱的你</span>
+              <span class="inside-message" id="insideMessage"></span>
+              <span class="signature">
+                <span class="signature-label">FROM</span>
+                <span id="insideSender">心意工坊</span>
+              </span>
+            </span>
+
+            <span class="card-front card-page" aria-hidden="true">
+              <span class="paper-texture"></span>
+              <span class="cover-frame"></span>
+              <span class="cover-sparkles"></span>
+              <span class="front-pattern" id="frontPattern"></span>
+              <span class="front-title" id="frontTitle">新年快乐</span>
+              <span class="front-subtitle" id="frontSubtitle">好运连连</span>
+            </span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
